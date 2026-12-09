@@ -1,0 +1,207 @@
+{
+ "width": 1536,
+ "height": 1152,
+ "source": "GPT Image 2.5 Flare, transparent background, split by connected components",
+ "pieces": [
+  {
+   "file": "piece-01.webp",
+   "x": 520,
+   "y": 317,
+   "w": 733,
+   "h": 613,
+   "role": "sabich",
+   "label": "סביח",
+   "showLabel": false
+  },
+  {
+   "file": "piece-02.webp",
+   "x": 120,
+   "y": 21,
+   "w": 364,
+   "h": 311,
+   "role": "ingredient",
+   "label": "חציל",
+   "showLabel": true
+  },
+  {
+   "file": "piece-03.webp",
+   "x": 73,
+   "y": 317,
+   "w": 342,
+   "h": 259,
+   "role": "ingredient",
+   "label": "חציל",
+   "showLabel": false
+  },
+  {
+   "file": "piece-04.webp",
+   "x": 235,
+   "y": 596,
+   "w": 290,
+   "h": 265,
+   "role": "ingredient",
+   "label": "חציל",
+   "showLabel": false
+  },
+  {
+   "file": "piece-05.webp",
+   "x": 140,
+   "y": 807,
+   "w": 287,
+   "h": 306,
+   "role": "ingredient",
+   "label": "פיתה",
+   "showLabel": true
+  },
+  {
+   "file": "piece-06.webp",
+   "x": 817,
+   "y": 76,
+   "w": 240,
+   "h": 231,
+   "role": "ingredient",
+   "label": "ביצה חומה",
+   "showLabel": true
+  },
+  {
+   "file": "piece-07.webp",
+   "x": 1209,
+   "y": 861,
+   "w": 227,
+   "h": 224,
+   "role": "ingredient",
+   "label": "ביצה חומה",
+   "showLabel": false
+  },
+  {
+   "file": "piece-08.webp",
+   "x": 1275,
+   "y": 472,
+   "w": 224,
+   "h": 225,
+   "role": "ingredient",
+   "label": "תפוח אדמה",
+   "showLabel": true
+  },
+  {
+   "file": "piece-09.webp",
+   "x": 1215,
+   "y": 229,
+   "w": 219,
+   "h": 213,
+   "role": "ingredient",
+   "label": "תפוח אדמה",
+   "showLabel": false
+  },
+  {
+   "file": "piece-10.webp",
+   "x": 1116,
+   "y": 61,
+   "w": 153,
+   "h": 172,
+   "role": "ingredient",
+   "label": "פטרוזיליה",
+   "showLabel": true
+  },
+  {
+   "file": "piece-11.webp",
+   "x": 753,
+   "y": 947,
+   "w": 132,
+   "h": 148,
+   "role": "ingredient",
+   "label": "פטרוזיליה",
+   "showLabel": false
+  },
+  {
+   "file": "piece-12.webp",
+   "x": 579,
+   "y": 967,
+   "w": 129,
+   "h": 124,
+   "role": "ingredient",
+   "label": "עגבנייה",
+   "showLabel": true
+  },
+  {
+   "file": "piece-13.webp",
+   "x": 1021,
+   "y": 942,
+   "w": 108,
+   "h": 121,
+   "role": "ingredient",
+   "label": "מלפפון",
+   "showLabel": true
+  },
+  {
+   "file": "piece-14.webp",
+   "x": 442,
+   "y": 333,
+   "w": 108,
+   "h": 146,
+   "role": "ingredient",
+   "label": "פטרוזיליה",
+   "showLabel": false
+  },
+  {
+   "file": "piece-15.webp",
+   "x": 561,
+   "y": 67,
+   "w": 112,
+   "h": 101,
+   "role": "ingredient",
+   "label": "מלפפון",
+   "showLabel": false
+  },
+  {
+   "file": "piece-16.webp",
+   "x": 489,
+   "y": 860,
+   "w": 144,
+   "h": 108,
+   "role": "ingredient",
+   "label": "טחינה",
+   "showLabel": true
+  },
+  {
+   "file": "piece-17.webp",
+   "x": 1096,
+   "y": 328,
+   "w": 105,
+   "h": 105,
+   "role": "ingredient",
+   "label": "עגבנייה",
+   "showLabel": false
+  },
+  {
+   "file": "piece-18.webp",
+   "x": 687,
+   "y": 184,
+   "w": 105,
+   "h": 96,
+   "role": "ingredient",
+   "label": "עגבנייה",
+   "showLabel": false
+  },
+  {
+   "file": "piece-19.webp",
+   "x": 547,
+   "y": 271,
+   "w": 92,
+   "h": 93,
+   "role": "ingredient",
+   "label": "מלפפון",
+   "showLabel": false
+  },
+  {
+   "file": "piece-20.webp",
+   "x": 1316,
+   "y": 752,
+   "w": 80,
+   "h": 89,
+   "role": "ingredient",
+   "label": "עמבה",
+   "showLabel": true
+  }
+ ]
+}

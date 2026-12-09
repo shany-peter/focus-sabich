@@ -1,0 +1,113 @@
+/* Focus AI, canonical n8n Form Trigger style (RTL).
+   Paste into: Form Trigger > Options > Custom CSS.
+   Source of truth. Do not hand-roll form CSS; start here and change colors only.
+
+   Why the odd selectors: n8n's public form renders with generated class names,
+   so plain .card / .title / .label never match. The [class*="..."] substring
+   selectors are what actually hit the real elements, and !important is what
+   survives n8n's own stylesheet. This is the difference between RTL that works
+   and RTL that half-works.
+
+   For an LTR form: drop the three `direction:rtl` lines and switch
+   `text-align:right` to `left`. Everything else stays. */
+
+:root{
+  --color-background:#F6F4FC;
+  --color-card-bg:#FFFFFF;
+  --color-card-border:#E8E4F5;
+  --color-primary:#A855F7;
+  --color-primary-shade-1:#7C3AED;
+  --font-family:"Segoe UI","Assistant",-apple-system,Arial,sans-serif;
+  --card-border-radius:16px;
+}
+
+body{
+  background:
+    radial-gradient(circle at 85% -10%, rgba(168,85,247,.20), transparent 48%),
+    radial-gradient(circle at 0% 110%, rgba(217,70,239,.14), transparent 42%),
+    #F6F4FC !important;
+  color:#1A1625 !important;
+  font-family:"Segoe UI","Assistant",-apple-system,Arial,sans-serif !important;
+  direction:rtl;
+}
+
+.card, form, [class*="card"]{
+  background:#FFFFFF !important;
+  border:1px solid #E8E4F5 !important;
+  border-radius:16px !important;
+  box-shadow:0 20px 50px -24px rgba(76,29,149,.28) !important;
+  direction:rtl;
+}
+
+h1, h2, [class*="title"]{
+  color:#1A1625 !important;
+  font-weight:700 !important;
+  letter-spacing:-.01em;
+  text-align:right !important;
+}
+
+p, [class*="subtitle"], [class*="description"]{
+  color:#6B6880 !important;
+  text-align:right !important;
+  line-height:1.6;
+}
+
+label, [class*="label"], [class*="required"]{
+  color:#1A1625 !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  text-align:right !important;
+  display:block;
+}
+
+label *, [class*="label"] *, [class*="required"] *{
+  color:inherit !important;
+}
+
+input, select, textarea{
+  background:#FCFBFE !important;
+  border:1px solid #E2DEF0 !important;
+  color:#1A1625 !important;
+  border-radius:10px !important;
+  padding:12px 14px !important;
+  font-size:15px !important;
+  font-family:inherit !important;
+  direction:rtl;
+  text-align:right;
+}
+
+input::placeholder, textarea::placeholder{ color:#A9A5B8 !important; }
+
+input:focus, select:focus, textarea:focus{
+  outline:none !important;
+  background:#FFFFFF !important;
+  border-color:#A855F7 !important;
+  box-shadow:0 0 0 3px rgba(168,85,247,.22) !important;
+}
+
+textarea{ min-height:110px !important; line-height:1.5; resize:vertical; }
+
+button, [type="submit"]{
+  background:linear-gradient(135deg,#D946EF 0%,#A855F7 50%,#7C3AED 100%) !important;
+  color:#FFFFFF !important;
+  border:none !important;
+  border-radius:10px !important;
+  padding:14px 18px !important;
+  font-size:16px !important;
+  font-weight:700 !important;
+  letter-spacing:.01em;
+  width:100% !important;
+  cursor:pointer;
+  box-shadow:0 10px 26px -8px rgba(168,85,247,.65), 0 0 18px rgba(217,70,239,.30) !important;
+  transition:transform .12s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+button:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.06);
+  box-shadow:0 14px 32px -8px rgba(168,85,247,.75), 0 0 26px rgba(217,70,239,.45) !important;
+}
+
+button:active{ transform:translateY(0); }
+
+button *{ color:#FFFFFF !important; }

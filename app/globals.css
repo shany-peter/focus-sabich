@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* The materials of the stand: tahini cream, eggplant paint, tile magenta, amba, parsley, wood, steel. */
+@theme {
+  --color-tahini: #ece0c9;
+  --color-tahini-deep: #ddcba9;
+  --color-paper: #fbf5ea;
+  --color-ink: #2e1036;
+  --color-ink-soft: #594257;
+  --color-aubergine: #47195c;
+  --color-aubergine-deep: #35104a;
+  --color-tile: #b8326f;
+  --color-tile-pink: #eab0cb;
+  --color-amba: #f2b230;
+  --color-parsley: #4f7a2b;
+  --color-wood: #8e5a33;
+  --color-wood-light: #b7804d;
+  --color-steel: #a7acb1;
+
+  /* One radius and one shadow for the whole site. */
+  --radius-site: 4px;
+  --shadow-site: 0 1px 0 rgb(46 16 54 / 0.12), 0 14px 26px -18px rgb(46 16 54 / 0.55);
+}
+
+/* The font files come from next/font in app/layout.tsx. */
+@theme inline {
+  --font-display: var(--font-karantina), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plex), "Arial", sans-serif;
+}
+
+body {
+  background-color: var(--color-tahini);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tile);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* The tiles from the stand: a plum diamond on cream, magenta corners. */
+.tiles {
+  background-color: #f6e9dc;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><rect width='48' height='48' fill='%23f6e9dc'/><path d='M0 0h10L0 10zM48 0v10L38 0zM0 48V38l10 10zM48 48H38l10-10z' fill='%23b8326f'/><path d='M24 5l19 19-19 19L5 24z' fill='%2347195c'/><path d='M24 13l11 11-11 11-11-11z' fill='%23b8326f'/><path d='M24 19.5l4.5 4.5-4.5 4.5-4.5-4.5z' fill='%23eab0cb'/></svg>");
+  background-size: 24px 24px;
+}
+
+/* The same tile, quiet: for a photo that is not there yet. */
+.tiles-quiet {
+  background-color: #e6d6b8;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><rect width='48' height='48' fill='%23e6d6b8'/><path d='M24 5l19 19-19 19L5 24z' fill='%23dcc9a6'/><path d='M24 13l11 11-11 11-11-11z' fill='%23e6d6b8'/></svg>");
+  background-size: 40px 40px;
+}
+
+/* The sign over the stand: a cream board in a wooden frame, a tile square at each end. */
+.sign {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: var(--radius-site);
+  background: var(--color-wood);
+  box-shadow: var(--shadow-site);
+}
+
+.sign-cap {
+  flex: none;
+  width: clamp(1.6rem, 6vw, 2.5rem);
+  border-radius: 2px;
+}
+
+.sign-face {
+  padding: 0.3em 0.55em 0.18em;
+  border-radius: 2px;
+  background: var(--color-paper);
+  color: var(--color-aubergine);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 11vw, 3.6rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* A board built like the sign: a painted face in a wooden frame. */
+.board {
+  padding: 6px;
+  border-radius: var(--radius-site);
+  background: var(--color-wood);
+  box-shadow: var(--shadow-site);
+}
+
+.board-face {
+  border-radius: 2px;
+  background: var(--color-paper);
+}
+
+/* The dotted line between a dish and its price. */
+.leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted rgb(46 16 54 / 0.32);
+  transform: translateY(-0.28em);
+}
+
+/* Buttons: few, flat, small radius. */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-site);
+  background: var(--color-aubergine);
+  color: var(--color-paper);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--color-aubergine-deep);
+}
+
+/* ---------- The home hero: a sabich and its ingredients, in layers ---------- */
+
+/* Scroll progress through the hero, from 0 to 1. Registered so it can animate. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.hero {
+  position: relative;
+  height: 260vh;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  overflow: hidden;
+  grid-template-areas: "copy" "canvas" "list";
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  row-gap: 1rem;
+}
+
+.hero-copy {
+  grid-area: copy;
+}
+
+.hero-list {
+  grid-area: list;
+}
+
+@media (min-width: 1024px) {
+  .hero-stage {
+    top: max(0px, calc((100svh - 680px) / 2));
+    height: min(100svh, 680px);
+    grid-template-columns: minmax(0, 9fr) minmax(0, 15fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "copy canvas" "list canvas";
+    column-gap: 2.5rem;
+    row-gap: 1.25rem;
+  }
+  .hero-copy {
+    align-self: end;
+  }
+  .hero-list {
+    align-self: start;
+  }
+}
+
+/* Where the browser supports it, the scroll itself drives the progress, with no JavaScript. */
+@supports (animation-timeline: view()) {
+  .hero {
+    view-timeline: --hero block;
+  }
+  .hero-stage {
+    animation: hero-progress linear both;
+    animation-timeline: --hero;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    --p: 0;
+  }
+  to {
+    --p: 1;
+  }
+}
+
+.hero-canvas {
+  grid-area: canvas;
+  align-self: center;
+  position: relative;
+  container-type: inline-size;
+}
+
+.piece {
+  position: absolute;
+}
+
+/* Scroll: a little parallax by depth, then each ingredient flies into the pita. */
+.piece-move {
+  --k: clamp(0, calc((var(--p) - var(--start)) / var(--span)), 1);
+  --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+  width: 100%;
+  height: 100%;
+  transform: translate3d(
+      calc(var(--tx) * var(--e) * 1cqw),
+      calc((var(--ty) * var(--e) - var(--par) * var(--p)) * 1cqw),
+      0
+    )
+    scale(calc(1 - 0.6 * var(--e)));
+  opacity: calc(1 - var(--e) * var(--fade));
+  will-change: transform;
+}
+
+/* At the end the sabich, now with everything inside, moves to the middle and grows a little. */
+.piece[data-role="sabich"] .piece-move {
+  --g: clamp(0, calc((var(--p) - 0.55) / 0.4), 1);
+  transform: translate3d(calc(var(--cx) * var(--g) * 1cqw), calc(var(--cy) * var(--g) * 1cqw), 0)
+    scale(calc(1 + 0.16 * var(--g)));
+  opacity: 1;
+}
+
+/* Load: each piece flies in from further out. Back pieces travel less and land later. */
+.piece-in {
+  width: 100%;
+  height: 100%;
+  animation: piece-in var(--in-dur) cubic-bezier(0.16, 1, 0.3, 1) var(--in-delay) both;
+}
+
+@keyframes piece-in {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--in-x) * 1cqw), calc(var(--in-y) * 1cqw), 0) rotate(var(--in-r)) scale(0.94);
+  }
+}
+
+.piece img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Depth of field: the back layer is soft. */
+.piece[data-depth="0"] img {
+  filter: blur(3px);
+}
+
+/* One line per ingredient. The tile diamond in front fills in when that ingredient goes into the pita. */
+.anatomy-item {
+  display: grid;
+  grid-template-columns: 0.7rem 7rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.7rem;
+}
+
+.anatomy-item::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid var(--color-tile);
+  background-color: rgb(184 50 111 / clamp(0, calc((var(--p) - var(--start)) * 6), 1));
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+/* Phones: no blur, fewer moving pieces. */
+@media (max-width: 640px) {
+  .hero {
+    height: 220vh;
+  }
+  .piece[data-depth="0"] img {
+    filter: none;
+  }
+  .piece[data-depth="0"][data-optional="true"] {
+    display: none;
+  }
+}
+
+/* Short phones: the names stay, the lines about them step aside. */
+@media (max-width: 640px) and (max-height: 760px) {
+  .anatomy-note {
+    display: none;
+  }
+}
+
+/* Reduced motion: the full composition, still. */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+  .hero-stage {
+    position: static;
+    height: auto;
+    animation: none;
+  }
+  .piece-in {
+    animation: none;
+  }
+  .piece-move {
+    transform: none;
+    opacity: 1;
+  }
+  .anatomy-item::before {
+    background-color: var(--color-tile);
+  }
+}

@@ -80,7 +80,7 @@ function MenuPageFrame({ children }: { children: React.ReactNode }) {
   return (
     <>
       <div className="max-w-2xl pt-6 pb-2">
-        <h1 className="font-display text-[3.6rem] leading-none font-bold text-aubergine sm:text-[4.5rem]">התפריט</h1>
+        <h1 className="font-display text-[3.6rem] leading-none font-bold text-balance text-aubergine sm:text-[4.5rem]">המנות של היום</h1>
       </div>
       {children}
     </>
